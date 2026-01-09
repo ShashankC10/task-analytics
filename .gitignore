@@ -1,0 +1,11 @@
+# Go build cache and modules
+.gocache/
+bin/
+dist/
+
+# Editor/IDE
+.idea/
+.vscode/
+
+# Environment files
+.env

@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: Task Analytics API
+  version: "1.0.0"
+  description: HTTP API to query task events ingested from Kafka and stored in OpenSearch.
+servers:
+  - url: http://localhost:8081
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: ok
+  /events:
+    get:
+      summary: Query task events
+      parameters:
+        - in: query
+          name: taskId
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: action
+          schema:
+            type: string
+        - in: query
+          name: fromStatus
+          schema:
+            type: string
+        - in: query
+          name: toStatus
+          schema:
+            type: string
+        - in: query
+          name: priority
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 50
+      responses:
+        "200":
+          description: Matching task events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaskEvent'
+        "400":
+          description: Invalid query parameter
+        "500":
+          description: Search failed
+components:
+  schemas:
+    TaskEvent:
+      type: object
+      properties:
+        taskId:
+          type: integer
+          format: int64
+        action:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        fromStatus:
+          type: string
+        toStatus:
+          type: string
+        priority:
+          type: string
+        dueDate:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time

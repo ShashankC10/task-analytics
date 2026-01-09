@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "properties": {
+      "taskId": { "type": "long" },
+      "action": { "type": "keyword" },
+      "title": { "type": "text" },
+      "description": { "type": "text" },
+      "fromStatus": { "type": "keyword" },
+      "toStatus": { "type": "keyword" },
+      "priority": { "type": "keyword" },
+      "dueDate": { "type": "date" },
+      "createdAt": { "type": "date" },
+      "updatedAt": { "type": "date" }
+    }
+  }
+}

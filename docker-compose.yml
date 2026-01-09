@@ -1,0 +1,33 @@
+version: "3.9"
+
+networks:
+  platform:
+    external: true
+    name: task-platform
+
+services:
+  task-analytics:
+    build: .
+    container_name: task-analytics
+    restart: unless-stopped
+    environment:
+      KAFKA_BROKERS: kafka:29092
+      KAFKA_TASK_EVENTS_TOPIC: task-events
+      KAFKA_CONSUMER_GROUP: task-events-consumer
+      OPENSEARCH_ADDRESSES: http://opensearch:9200
+      OPENSEARCH_INDEX: task-events
+      HTTP_ADDR: ":8080"
+    ports:
+      - "8081:8080"
+    networks: [platform]
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.12.0
+    container_name: opensearch-dashboards
+    restart: unless-stopped
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports:
+      - "5601:5601"
+    networks: [platform]
