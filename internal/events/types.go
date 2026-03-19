@@ -25,6 +25,13 @@ type FlexTime struct {
 	time.Time
 }
 
+func (f FlexTime) MarshalJSON() ([]byte, error) {
+	if f.Time.IsZero() {
+		return []byte("null"), nil
+	}
+	return []byte(`"` + f.Time.UTC().Format(time.RFC3339Nano) + `"`), nil
+}
+
 func (f *FlexTime) UnmarshalJSON(b []byte) error {
 	// Handle null
 	if string(b) == "null" {
