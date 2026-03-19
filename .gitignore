@@ -9,3 +9,12 @@ dist/
 
 # Environment files
 .env
+
+# OS
+.DS_Store
+
+# Local docker overrides
+docker-compose.override.yml
+
+.claude
+.
